@@ -43,9 +43,9 @@ const whatsappButton = document.getElementById("whatsappFloat");
 if (whatsappButton) {
   const config = window.DDA_CONFIG || {};
   const number = String(config.whatsappNumber || "").replace(/\D/g, "");
-  const message = encodeURIComponent(config.whatsappMessage || "Hi DigitalDesignAddict! I'd like to discuss a project.");
+  const message = encodeURIComponent(config.whatsappMessage || "Hey! 👋 Welcome to DigitalDesignAddict! We're excited to hear about your ideas. Tell us what you're looking for, and let's create something amazing together!✨." );
   if (number && !number.includes("XXXXXXXXXX")) {
-    whatsappButton.href = `https://wa.me/${number}?text=${message}`;
+    whatsappButton.href = "https://wa.me/" + number + "?text=" + message;
   } else {
     whatsappButton.href = "https://wa.me/";
     whatsappButton.addEventListener("click", (event) => {
