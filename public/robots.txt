@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://digitaldesignaddict-website.onrender.com/sitemap.xml
