@@ -69,14 +69,33 @@ function requireAdmin(req, res, next) {
 }
 
 function createMailer() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
-  return nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: Number(SMTP_PORT || 587),
-    secure: Number(SMTP_PORT || 587) === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS }
-  });
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return null;
+
+  return {
+    sendMail: async ({ to, replyTo, subject, text }) => {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: "DigitalDesignAddict <onboarding@resend.dev>",
+          to: [to],
+          reply_to: replyTo,
+          subject,
+          text
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      return response.json();
+    }
+  };
 }
 
 app.post("/api/contact", contactLimiter, async (req, res) => {
