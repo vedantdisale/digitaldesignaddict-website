@@ -1,0 +1,143 @@
+const express = require("express");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const nodemailer = require("nodemailer");
+const fs = require("fs");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const DATA_DIR = path.join(__dirname, "data");
+const LEADS_FILE = path.join(DATA_DIR, "leads.json");
+const ADMIN_USER = process.env.ADMIN_USER || "admin";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(LEADS_FILE)) fs.writeFileSync(LEADS_FILE, "[]", "utf8");
+
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      scriptSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", "data:", "https:"],
+      connectSrc: ["'self'"],
+      upgradeInsecureRequests: null
+    }
+  }
+}));
+app.use(express.json({ limit: "20kb" }));
+app.use(express.urlencoded({ extended: false, limit: "20kb" }));
+
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 8,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { ok: false, message: "Too many enquiries. Please try again later." }
+});
+
+const clean = (value, max = 500) => String(value || "").trim().replace(/[<>]/g, "").slice(0, max);
+const readLeads = () => {
+  try { return JSON.parse(fs.readFileSync(LEADS_FILE, "utf8")); }
+  catch { return []; }
+};
+
+function requireAdmin(req, res, next) {
+  // HTTP Basic Auth. Set a strong ADMIN_PASSWORD in the hosting environment.
+  const header = req.headers.authorization || "";
+  if (!ADMIN_PASSWORD) {
+    return res.status(503).send("Admin is not configured. Set ADMIN_PASSWORD in your hosting environment.");
+  }
+  if (!header.startsWith("Basic ")) {
+    res.set("WWW-Authenticate", 'Basic realm="DigitalDesignAddict Admin"');
+    return res.status(401).send("Authentication required");
+  }
+  let decoded = "";
+  try { decoded = Buffer.from(header.slice(6), "base64").toString("utf8"); } catch {}
+  const splitAt = decoded.indexOf(":");
+  const username = splitAt >= 0 ? decoded.slice(0, splitAt) : "";
+  const password = splitAt >= 0 ? decoded.slice(splitAt + 1) : "";
+  if (username !== ADMIN_USER || password !== ADMIN_PASSWORD) {
+    res.set("WWW-Authenticate", 'Basic realm="DigitalDesignAddict Admin"');
+    return res.status(401).send("Invalid credentials");
+  }
+  next();
+}
+
+function createMailer() {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
+  return nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: Number(SMTP_PORT || 587),
+    secure: Number(SMTP_PORT || 587) === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS }
+  });
+}
+
+app.post("/api/contact", contactLimiter, async (req, res) => {
+  const name = clean(req.body.name, 80);
+  const email = clean(req.body.email, 120);
+  const phone = clean(req.body.phone, 30);
+  const service = clean(req.body.service, 80);
+  const message = clean(req.body.message, 1500);
+  const website = clean(req.body.website, 200);
+
+  if (website) return res.json({ ok: true, message: "Thanks! Your enquiry has been received." });
+  if (!name || !email || !message) {
+    return res.status(400).json({ ok: false, message: "Please complete your name, email and message." });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ ok: false, message: "Please enter a valid email address." });
+  }
+
+  const lead = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    name, email, phone, service, message,
+    createdAt: new Date().toISOString()
+  };
+  const leads = readLeads();
+  leads.push(lead);
+  fs.writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2), "utf8");
+
+  let emailSent = false;
+  const transporter = createMailer();
+  const notifyTo = process.env.NOTIFY_TO;
+  const from = process.env.MAIL_FROM || process.env.SMTP_USER;
+  if (transporter && notifyTo) {
+    try {
+      await transporter.sendMail({
+        from,
+        to: notifyTo,
+        replyTo: email,
+        subject: `New website enquiry: ${name}`,
+        text: `New enquiry received on DigitalDesignAddict website\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nService: ${service || "Not selected"}\n\nMessage:\n${message}\n\nReceived: ${lead.createdAt}`
+      });
+      emailSent = true;
+    } catch (err) {
+      console.error("Email notification failed:", err.message);
+    }
+  }
+  res.status(201).json({
+    ok: true,
+    message: "Thanks! Your enquiry has been received. We'll get back to you soon.",
+    emailNotification: emailSent ? "sent" : "not_configured"
+  });
+});
+
+app.get("/admin", requireAdmin, (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+app.get("/api/admin/leads", requireAdmin, (_req, res) => {
+  const leads = readLeads().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  res.json({ ok: true, leads });
+});
+app.get("/api/health", (_req, res) => res.json({ ok: true, service: "DigitalDesignAddict website" }));
+
+app.use(express.static(path.join(__dirname, "public")));
+app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+
+app.listen(PORT, () => console.log(`DigitalDesignAddict running at http://localhost:${PORT}`));
