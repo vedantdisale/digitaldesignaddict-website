@@ -45,6 +45,67 @@ const readLeads = () => {
   try { return JSON.parse(fs.readFileSync(LEADS_FILE, "utf8")); }
   catch { return []; }
 };
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+async function supabaseRequest(endpoint, options = {}) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    throw new Error("Supabase environment variables are missing");
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL.replace(/\/$/, "")}/rest/v1/${endpoint}`,
+    {
+      ...options,
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        ...options.headers
+      }
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(await response.text());
+  }
+
+  const responseText = await response.text();
+return responseText ? JSON.parse(responseText) : null;
+}
+
+async function saveLeadToDatabase(lead) {
+  return supabaseRequest("leads", {
+    method: "POST",
+    headers: {
+      Prefer: "return=minimal"
+    },
+    body: JSON.stringify({
+      name: lead.name,
+      whatsapp: lead.phone,
+      email: lead.email,
+      service: lead.service,
+      message: lead.message
+    })
+  });
+}
+
+async function getLeadsFromDatabase() {
+  const rows = await supabaseRequest(
+    "leads?select=*&order=created_at.desc"
+  );
+
+  return rows.map(row => ({
+    id: String(row.id),
+    name: row.name,
+    email: row.email,
+    phone: row.whatsapp,
+    service: row.service,
+    message: row.message,
+    createdAt: row.created_at
+  }));
+}
+
 
 function requireAdmin(req, res, next) {
   // HTTP Basic Auth. Set a strong ADMIN_PASSWORD in the hosting environment.
@@ -119,9 +180,16 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
     name, email, phone, service, message,
     createdAt: new Date().toISOString()
   };
-  const leads = readLeads();
-  leads.push(lead);
-  fs.writeFileSync(LEADS_FILE, JSON.stringify(leads, null, 2), "utf8");
+  
+try {
+  await saveLeadToDatabase(lead);
+} catch (err) {
+  console.error("Supabase save failed:", err.message);
+  return res.status(500).json({
+    ok: false,
+    message: "Unable to save your enquiry. Please try again."
+  });
+}
 
   let emailSent = false;
   const transporter = createMailer();
@@ -151,9 +219,15 @@ app.post("/api/contact", contactLimiter, async (req, res) => {
 app.get("/admin", requireAdmin, (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
-app.get("/api/admin/leads", requireAdmin, (_req, res) => {
-  const leads = readLeads().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-  res.json({ ok: true, leads });
+
+app.get("/api/admin/leads", requireAdmin, async (_req, res) => {
+  try {
+    const leads = await getLeadsFromDatabase();
+    res.json({ ok: true, leads });
+  } catch (err) {
+    console.error("Supabase fetch failed:", err.message);
+    res.status(500).json({ ok: false, message: "Unable to load enquiries." });
+  }
 });
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "DigitalDesignAddict website" }));
 
