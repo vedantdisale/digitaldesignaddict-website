@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+
+  <title>Creative Project | DigitalDesignAddict</title>
+  <meta name="description" content="Explore creative design and branding projects by DigitalDesignAddict.">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .project-page { max-width:1180px; margin:auto; padding:75px 28px 100px; }
+    .project-back { color:#c5a7ff; text-decoration:none; font-size:12px; }
+    .project-heading { margin:45px 0 35px; }
+    .project-heading h1 { font:600 clamp(42px,7vw,76px)/1.05 "Space Grotesk"; letter-spacing:-3px; margin:18px 0; }
+    .project-heading p { max-width:580px; color:var(--muted); font-size:15px; line-height:1.8; }
+    .project-preview { min-height:380px; border:1px solid #a78bfa45; background:radial-gradient(circle at 75% 25%,#7137db66,transparent 45%),linear-gradient(135deg,#21152e,#101015); display:grid; place-items:center; text-align:center; padding:35px; }
+    .project-preview strong { font:700 clamp(42px,9vw,90px)/1 "Space Grotesk"; letter-spacing:-4px; }
+    .project-preview small { display:block; color:#c5a7ff; letter-spacing:3px; margin-top:20px; font-size:10px; }
+    .project-details { display:grid; grid-template-columns:1fr 1fr; gap:45px; margin-top:65px; }
+    .project-details h2 { font:600 27px "Space Grotesk"; letter-spacing:-1px; margin:0 0 15px; }
+    .project-details p { color:var(--muted); font-size:13px; line-height:1.9; }
+    .project-cta { margin-top:65px; padding:45px; background:#15121d; border:1px solid #a78bfa40; text-align:center; }
+    .project-cta h2 { font:600 35px "Space Grotesk"; margin:0 0 15px; }
+    .project-cta p { color:var(--muted); font-size:13px; margin-bottom:25px; }
+    @media(max-width:600px) {
+      .project-page { padding:55px 22px 75px; }
+      .project-preview { min-height:260px; }
+      .project-details { grid-template-columns:1fr; gap:25px; }
+      .project-cta { padding:30px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="brand" href="/">
+    <span class="brand-mark">DD<span>A</span></span>
+    <span class="brand-name">DigitalDesignAddict</span>
+  </a>
+  <a class="text-link" href="/#portfolio">Back to Portfolio ↗</a>
+</header>
+
+<main class="project-page">
+
+  <a class="project-back" href="/#portfolio">← All Projects</a>
+
+  <section class="project-heading">
+    <div class="eyebrow" id="project-category">SELECTED PROJECT</div>
+    <h1 id="project-title">Creative Ideas.<br><span class="gradient-text">Powerful Impact.</span></h1>
+    <p id="project-description">Discover the thinking and creativity behind this project.</p>
+  </section>
+
+  <section class="project-preview">
+    <div>
+      <strong id="preview-title">DESIGN<br>THAT MATTERS.</strong>
+      <small id="preview-subtitle">DIGITAL / DESIGN / ADDICT</small>
+    </div>
+  </section>
+
+  <section class="project-details">
+    <div>
+      <h2>The Objective</h2>
+      <p id="project-objective">Every successful design starts with a clear purpose. Our goal is to create meaningful visuals that help brands communicate effectively.</p>
+    </div>
+    <div>
+      <h2>Our Creative Approach</h2>
+      <p id="project-approach">We combine creative thinking, visual storytelling and thoughtful design to create a memorable brand experience.</p>
+    </div>
+  </section>
+
+  <section class="project-cta">
+    <h2>Have a project in mind?</h2>
+    <p>Let's create something meaningful for your brand.</p>
+    <a href="/#contact" class="button button-primary">Start a project <span>↗</span></a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> DigitalDesignAddict</span>
+    <span>DESIGN / STRATEGY / GROWTH</span>
+  </div>
+</footer>
+
+<script>
+  const projects = {
+    social: {
+      category: "SOCIAL MEDIA DESIGN",
+      title: "Social Media Designs.",
+      description: "Creative social media visuals designed to help brands capture attention and connect with their audience.",
+      preview: "MAKE<br>YOUR MARK.",
+      subtitle: "SOCIAL / CREATIVE / IMPACT",
+      objective: "Create engaging social media creatives that communicate a brand's message and make its online presence stand out.",
+      approach: "We use strong visual hierarchy, attractive typography and consistent brand elements to create scroll-stopping content."
+    },
+    logo: {
+      category: "LOGO DESIGN",
+      title: "Logo Designs.",
+      description: "Distinctive logo concepts that give brands a memorable visual identity.",
+      preview: "YOUR BRAND.<br>YOUR IDENTITY.",
+      subtitle: "IDENTITY / SIMPLICITY / IMPACT",
+      objective: "Build a recognisable identity that communicates the brand's personality and values.",
+      approach: "We focus on simplicity, originality, typography and versatility to create a logo that works across platforms."
+    },
+    branding: {
+      category: "BRANDING PROJECT",
+      title: "Branding Projects.",
+      description: "Thoughtful brand identities that bring consistency and personality to businesses.",
+      preview: "MAKE<br>IT MATTER.",
+      subtitle: "BRAND / STRATEGY / DESIGN",
+      objective: "Create a consistent brand experience that helps a business build recognition and trust.",
+      approach: "We bring together colour systems, typography and visual language to build a cohesive identity."
+    },
+    banner: {
+      category: "BANNER DESIGN",
+      title: "Banner Designs.",
+      description: "Bold promotional banners created to communicate offers, campaigns and announcements.",
+      preview: "BIG<br>IDEAS.",
+      subtitle: "PROMOTION / DESIGN / VISIBILITY",
+      objective: "Communicate important promotional messages clearly and attract attention.",
+      approach: "We combine strong headlines, clear messaging and visual balance to make promotional banners effective."
+    },
+    poster: {
+      category: "POSTERS & FLYERS",
+      title: "Posters & Flyers.",
+      description: "Creative poster and flyer designs that make messages visually engaging.",
+      preview: "IDEAS<br>IN PRINT.",
+      subtitle: "CREATIVITY / VISUALS / STORY",
+      objective: "Present information in an attractive and easy-to-understand visual format.",
+      approach: "We use impactful typography, composition and colour to create visually engaging designs."
+    }
+  };
+
+  const selected = new URLSearchParams(window.location.search).get("project") || "social";
+  const project = projects[selected] || projects.social;
+
+  document.getElementById("project-category").textContent = project.category;
+  document.getElementById("project-title").textContent = project.title;
+  document.getElementById("project-description").textContent = project.description;
+  document.getElementById("preview-title").innerHTML = project.preview;
+  document.getElementById("preview-subtitle").textContent = project.subtitle;
+  document.getElementById("project-objective").textContent = project.objective;
+  document.getElementById("project-approach").textContent = project.approach;
+  document.title = project.title + " | DigitalDesignAddict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
