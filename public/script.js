@@ -51,7 +51,9 @@ if (whatsappButton) {
     whatsappButton.addEventListener("click", (event) => {
       event.preventDefault();
       alert("Please add your WhatsApp number in public/config.js before publishing.");
-    });
+      });
+   }
+}
 
 // Portfolio category filters
 const portfolioFilters = document.querySelectorAll(".portfolio-filter");
@@ -77,6 +79,3 @@ portfolioFilters.forEach(filter => {
     });
   });
 });
-
-  }
-}
