@@ -109,8 +109,8 @@ async function getLeadsFromDatabase() {
 function requireAdmin(req, res, next) {
   // HTTP Basic Auth. Set a strong ADMIN_PASSWORD in the hosting environment.
   const header = req.headers.authorization || "";
-  if (!ADMIN_PASSWORD) {
-    return res.status(503).send("Admin is not configured. Set ADMIN_PASSWORD in your hosting environment.");
+  if (!ADMIN_USER || !ADMIN_PASSWORD) {
+    return res.status(503).send("Admin is not configured. Set ADMIN_USER and ADMIN_PASSWORD in your hosting environment.");
   }
   if (!header.startsWith("Basic ")) {
     res.set("WWW-Authenticate", 'Basic realm="DigitalDesignAddict Admin"');
