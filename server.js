@@ -139,10 +139,12 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+
 function createMailer() {
   const apiKey = process.env.RESEND_API_KEY;
- if (!apiKey) return null;
-return {
+  if (!apiKey) return null;
+
+  return {
     sendMail: async ({ to, replyTo, subject, text }) => {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -167,6 +169,7 @@ return {
     }
   };
 }
+
 
 app.post("/api/contact", contactLimiter, async (req, res) => {
   const name = clean(req.body.name, 80);
