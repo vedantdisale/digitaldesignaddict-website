@@ -40,6 +40,14 @@ const contactLimiter = rateLimit({
   message: { ok: false, message: "Too many enquiries. Please try again later." }
 });
 
+const pageLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 100,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: "Too many requests. Please try again later."
+});
+
 const adminLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
@@ -265,6 +273,8 @@ app.get("/api/admin/leads", adminLimiter, requireAdmin, async (_req, res) => {
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "DigitalDesignAddict website" }));
 
 app.use(express.static(path.join(__dirname, "public")));
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
+app.get("*", pageLimiter, (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 app.listen(PORT, () => console.log(`DigitalDesignAddict running at http://localhost:${PORT}`));
