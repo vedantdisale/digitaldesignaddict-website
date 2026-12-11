@@ -532,3 +532,8 @@ body::after {
 .whatsapp-float {
   background: #1d9b60;
 }
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
