@@ -219,6 +219,10 @@ app.get("/admin", requireAdmin, (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
+app.get("/admin.html", requireAdmin, (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
 app.get("/api/admin/leads", requireAdmin, async (_req, res) => {
   try {
     const leads = await getLeadsFromDatabase();
