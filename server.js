@@ -231,6 +231,6 @@ app.get("/api/admin/leads", requireAdmin, async (_req, res) => {
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "DigitalDesignAddict website" }));
 
 app.use(express.static(path.join(__dirname, "public")));
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
 
 app.listen(PORT, () => console.log(`DigitalDesignAddict running at http://localhost:${PORT}`));
