@@ -40,6 +40,14 @@ const contactLimiter = rateLimit({
   message: { ok: false, message: "Too many enquiries. Please try again later." }
 });
 
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: "Too many login attempts. Please try again later."
+});
+
 const clean = (value, max = 500) => String(value || "").trim().replace(/[<>]/g, "").slice(0, max);
 const readLeads = () => {
   try { return JSON.parse(fs.readFileSync(LEADS_FILE, "utf8")); }
@@ -105,6 +113,9 @@ async function getLeadsFromDatabase() {
   }));
 }
 
+app.get("/admin", adminLimiter, requireAdmin, ...
+app.get("/admin.html", adminLimiter, requireAdmin, ...
+app.get("/api/admin/leads", adminLimiter, requireAdmin, ...
 
 function requireAdmin(req, res, next) {
   // HTTP Basic Auth. Set a strong ADMIN_PASSWORD in the hosting environment.
@@ -215,15 +226,15 @@ try {
   });
 });
 
-app.get("/admin", requireAdmin, (_req, res) => {
+app.get("/admin", adminLimiter, requireAdmin, (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
-app.get("/admin.html", requireAdmin, (_req, res) => {
+app.get("/admin.html", adminLimiter, requireAdmin, (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin.html"));
 });
 
-app.get("/api/admin/leads", requireAdmin, async (_req, res) => {
+app.get("/api/admin/leads", adminLimiter, requireAdmin, async (_req, res) => {
   try {
     const leads = await getLeadsFromDatabase();
     res.json({ ok: true, leads });
@@ -232,6 +243,7 @@ app.get("/api/admin/leads", requireAdmin, async (_req, res) => {
     res.status(500).json({ ok: false, message: "Unable to load enquiries." });
   }
 });
+
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "DigitalDesignAddict website" }));
 
 app.use(express.static(path.join(__dirname, "public")));
