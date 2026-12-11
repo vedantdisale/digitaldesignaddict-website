@@ -51,6 +51,31 @@ if (whatsappButton) {
     whatsappButton.addEventListener("click", (event) => {
       event.preventDefault();
       alert("Please add your WhatsApp number in public/config.js before publishing.");
-    });
-  }
+      });
+   }
 }
+
+// Portfolio category filters
+const portfolioFilters = document.querySelectorAll(".portfolio-filter");
+const portfolioCards = document.querySelectorAll(".portfolio-card");
+
+portfolioFilters.forEach(filter => {
+  filter.addEventListener("click", () => {
+    const selectedCategory = filter.dataset.filter;
+
+    portfolioFilters.forEach(button => {
+      button.classList.remove("is-active");
+    });
+
+    filter.classList.add("is-active");
+
+    portfolioCards.forEach(card => {
+      const category = card.dataset.category;
+
+      card.style.display =
+        selectedCategory === "all" || category === selectedCategory
+          ? ""
+          : "none";
+    });
+  });
+});
