@@ -113,9 +113,25 @@ async function getLeadsFromDatabase() {
   }));
 }
 
-app.get("/admin", adminLimiter, requireAdmin, ...
-app.get("/admin.html", adminLimiter, requireAdmin, ...
-app.get("/api/admin/leads", adminLimiter, requireAdmin, ...
+
+app.get("/admin", adminLimiter, requireAdmin, (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
+app.get("/admin.html", adminLimiter, requireAdmin, (_req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
+
+app.get("/api/admin/leads", adminLimiter, requireAdmin, async (_req, res) => {
+  try {
+    const leads = await getLeadsFromDatabase();
+    res.json({ ok: true, leads });
+  } catch (err) {
+    console.error("Supabase fetch failed:", err.message);
+    res.status(500).json({ ok: false, message: "Unable to load enquiries." });
+  }
+});
+
 
 function requireAdmin(req, res, next) {
   // HTTP Basic Auth. Set a strong ADMIN_PASSWORD in the hosting environment.
