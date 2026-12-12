@@ -1879,3 +1879,123 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* CONTACT + FOOTER CINEMATIC FINISH */
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(255,105,0,.09), transparent 45%),
+    var(--bg);
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-copy h2,
+.contact-copy h3 {
+  letter-spacing: -1px;
+}
+
+.contact-note {
+  border-left: 2px solid var(--orange, #ff6a00);
+  padding-left: 16px;
+}
+
+.contact-form {
+  position: relative;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #171717, #0d0d0d);
+  box-shadow: 0 20px 60px rgba(0,0,0,.28);
+  transition: border-color .3s ease, transform .3s ease;
+}
+
+.contact-form:focus-within {
+  border-color: rgba(255,106,0,.55);
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  transition: border-color .25s ease, background .25s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+  outline: none;
+  border-color: #ff6a00;
+  background-color: #191919;
+}
+
+.submit-button {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255,106,0,.22);
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,.1);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255,106,0,.10), transparent 45%),
+    #090909;
+}
+
+.footer-top {
+  padding-top: 45px;
+  padding-bottom: 35px;
+}
+
+.footer .brand-mark {
+  transition: transform .3s ease;
+}
+
+.footer .brand:hover .brand-mark {
+  transform: rotate(12deg);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.back-top,
+.whatsapp-float {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.back-top:hover,
+.whatsapp-float:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .contact-form {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .footer-top {
+    padding-top: 30px;
+    padding-bottom: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form,
+  .contact-form *,
+  .footer *,
+  .back-top,
+  .whatsapp-float {
+    transition: none !important;
+    animation: none !important;
+  }
+}
