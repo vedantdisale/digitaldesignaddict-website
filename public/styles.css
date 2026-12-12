@@ -1124,3 +1124,214 @@ img {
     transition: none !important;
   }
 }
+
+/* =====================================
+   DDA - CINEMATIC PORTFOLIO
+===================================== */
+
+.portfolio-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.portfolio-section .section-head {
+  position: relative;
+  animation: portfolioHeading .9s ease both;
+}
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portfolio-filter {
+  transition: all .3s ease;
+}
+
+.portfolio-filter:hover {
+  color: #ff963f;
+  border-color: rgba(255,130,35,.7);
+  box-shadow: 0 0 18px rgba(255,112,0,.12);
+  transform: translateY(-3px);
+}
+
+.portfolio-filter.is-active {
+  box-shadow: 0 0 20px rgba(255,112,0,.16);
+}
+
+.portfolio-grid {
+  perspective: 1200px;
+}
+
+.portfolio-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  transform: translateY(0);
+  transition:
+    transform .5s cubic-bezier(.2,.8,.2,1),
+    border-color .4s ease,
+    box-shadow .4s ease;
+  animation: portfolioCardReveal .9s ease both;
+}
+
+.portfolio-card:nth-child(1) { animation-delay: .08s; }
+.portfolio-card:nth-child(2) { animation-delay: .16s; }
+.portfolio-card:nth-child(3) { animation-delay: .24s; }
+.portfolio-card:nth-child(4) { animation-delay: .32s; }
+.portfolio-card:nth-child(5) { animation-delay: .40s; }
+
+.portfolio-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 35%,
+    rgba(255,135,45,.13),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+.portfolio-card::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  pointer-events: none;
+  transform: skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.13),
+    transparent
+  );
+  transition: left .8s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-10px) scale(1.015);
+  border-color: rgba(255,130,35,.65);
+  box-shadow:
+    0 25px 55px rgba(0,0,0,.35),
+    0 0 25px rgba(255,112,0,.14);
+}
+
+.portfolio-card:hover::before {
+  opacity: 1;
+}
+
+.portfolio-card:hover::after {
+  left: 150%;
+}
+
+.portfolio-art {
+  position: relative;
+  overflow: hidden;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.portfolio-card:hover .portfolio-art {
+  transform: scale(1.045);
+}
+
+.portfolio-art strong,
+.portfolio-art span,
+.portfolio-art small,
+.portfolio-art b {
+  transition:
+    transform .5s ease,
+    letter-spacing .5s ease,
+    text-shadow .5s ease;
+}
+
+.portfolio-card:hover .portfolio-art strong {
+  transform: translateY(-5px);
+  text-shadow: 0 0 25px rgba(255,120,25,.25);
+}
+
+.portfolio-card:hover .portfolio-art span,
+.portfolio-card:hover .portfolio-art small {
+  letter-spacing: 2px;
+}
+
+.portfolio-info {
+  position: relative;
+  z-index: 4;
+  transition: padding .35s ease;
+}
+
+.portfolio-card:hover .portfolio-info {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+.portfolio-info span:last-child {
+  color: #ff9745;
+  transition: transform .3s ease;
+}
+
+.portfolio-card:hover .portfolio-info span:last-child {
+  transform: translateX(5px);
+}
+
+/* Portfolio reveal */
+
+@keyframes portfolioHeading {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolioCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .portfolio-filters {
+    gap: 7px;
+  }
+
+  .portfolio-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .portfolio-card:hover .portfolio-art {
+    transform: scale(1.02);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-section *,
+  .portfolio-section *::before,
+  .portfolio-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
