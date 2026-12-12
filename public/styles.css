@@ -1697,37 +1697,6 @@ body::after {
   filter: none !important;
 }
 
-/* Keep the cinematic artwork visible, but stop continuous motion. */
-.hero-grid,
-.hero-glow,
-.hero-shape,
-.orb-scene,
-.orb-halo,
-.orb-core,
-.orb-shine,
-.float-card-one,
-.float-card-two,
-.float-card-three,
-.mini-bars i,
-.hero .gradient-text,
-.hero-copy,
-.services-section .section-head,
-.service-card,
-.about-shape,
-.about-shape::before,
-.about-shape::after,
-.about-shape > b,
-.about-stamp,
-.about-copy,
-.approach-section .step {
-  animation: none !important;
-}
-
-.hero-grid { opacity: .07; }
-.hero-glow { filter: none; opacity: .10; }
-.orb-halo { filter: none; opacity: .18; }
-.orb-core { filter: none; }
-.floating-card { backdrop-filter: none; }
 
 /* Orange / white brand accents */
 .brand-mark span,
@@ -1877,4 +1846,36 @@ body::after {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* CINEMATIC MOTION RESTORE — tuned for mobile */
+.services-section .section-head,
+.about-copy,
+.approach-section .step,
+.contact-copy,
+.contact-form {
+  will-change: auto;
+}
+.service-card, .portfolio-card, .approach-section .step,
+.contact-form, .contact-note {
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.service-card:hover, .portfolio-card:hover, .approach-section .step:hover {
+  box-shadow: 0 14px 34px rgba(255,106,0,.10);
+}
+.contact-form:hover { border-color: rgba(255,106,0,.32); }
+.contact-note { transition: transform .3s ease, background .3s ease; }
+.contact-note:hover { transform: translateX(4px); }
+
+@media (max-width: 600px) {
+  .hero-grid { opacity: .055; }
+  .hero-glow { filter: blur(48px); opacity: .09; }
+  .orb-halo { filter: blur(10px); opacity: .16; }
+  .floating-card { backdrop-filter: none; }
+  .hero-shape { opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
