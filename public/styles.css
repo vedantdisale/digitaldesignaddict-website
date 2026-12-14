@@ -2021,3 +2021,25 @@ body::after {
     z-index: 3;
   }
 }
+
+/* FINAL DESKTOP HERO OVERLAP FIX */
+@media (min-width: 761px) {
+  .hero {
+    min-height: 860px !important;
+    padding-top: 100px !important;
+    padding-bottom: 170px !important;
+  }
+
+  .hero-copy {
+    transform: translateY(-25px);
+  }
+
+  .hero-proof {
+    margin-top: 35px;
+  }
+
+  .hero-bottom {
+    bottom: 28px;
+    z-index: 5;
+  }
+}
