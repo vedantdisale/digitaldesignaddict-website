@@ -16,22 +16,53 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    .project-page { max-width:1440px; margin:auto; padding:55px 6vw 100px; }
-    .project-topline { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--line); }
-    .project-back { color:var(--white); text-decoration:none; font:11px "DM Mono",monospace; letter-spacing:1px; }
-    .project-index { color:var(--muted); font:10px "DM Mono",monospace; }
-    .project-heading { padding:100px 0 65px; }
-    .project-heading .eyebrow { color:var(--orange); }
-    .project-heading h1 { max-width:1100px; margin:25px 0; font:700 clamp(58px,10vw,150px)/.91 "Space Grotesk",sans-serif; letter-spacing:-.085em; }
-    .project-heading h1 span { color:var(--orange); }
-    .project-heading p { max-width:580px; color:var(--muted); font-size:15px; line-height:1.9; }
-    .project-preview { min-height:520px; position:relative; overflow:hidden; display:grid; place-items:center; text-align:center; padding:40px; background:#171713; border:1px solid var(--line); }
-    .project-preview::before { content:""; position:absolute; width:500px; height:500px; border:1px solid #ff572840; border-radius:50%; }
-    .project-preview::after { content:""; position:absolute; width:350px; height:350px; border:1px solid #ff572870; border-radius:50%; }
-    .project-preview-inner { position:relative; z-index:1; }
-    .project-preview strong { display:block; font:700 clamp(48px,9vw,125px)/.9 "Space Grotesk"; letter-spacing:-.08em; }
-    .project-preview small { display:block; color:var(--orange); font:10px "DM Mono",monospace; letter-spacing:3px; margin-top:30px; }
-    .project-preview .preview-mark { position:absolute; right:35px; bottom:25px; font:10px "DM Mono",monospace; color:var(--muted); }
+  
+/* Typography refinement */
+.project-heading h1 {
+  font-size: clamp(46px, 7vw, 100px);
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+}
+
+.project-heading {
+  padding: 75px 0 50px;
+}
+
+.project-preview {
+  min-height: 420px;
+}
+
+.project-preview strong {
+  font-size: clamp(42px, 7vw, 90px);
+  letter-spacing: -0.065em;
+}
+
+.project-details h2 {
+  font-size: clamp(25px, 3vw, 38px);
+}
+
+.project-cta h2 {
+  font-size: clamp(38px, 5vw, 65px);
+}
+
+.project-cta {
+  padding: 65px 40px;
+}
+
+@media(max-width:700px) {
+  .project-heading h1 {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+
+  .project-preview {
+    min-height: 300px;
+  }
+
+  .project-preview strong {
+    font-size: clamp(38px, 10vw, 60px);
+  }
+}
+
   </style>
 </head>
 
