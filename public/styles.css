@@ -1583,3 +1583,182 @@ img {
 [hidden] {
   display: none !important;
 }
+
+/* =================================
+   MOBILE RESPONSIVE REFINEMENT
+   DIGITAL DESIGN ADDICT
+================================= */
+
+@media (max-width: 768px) {
+
+  html {
+    overflow-x: hidden;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .section {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  section {
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: clamp(38px, 10vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+
+  h3 {
+    font-size: 23px;
+    line-height: 1.25;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .hero,
+  .about-section,
+  .contact-section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .hero-inner,
+  .about-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+  }
+
+  .hero-content,
+  .about-content,
+  .about-visual {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 11vw, 60px);
+    line-height: 1.05;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+
+  .services-grid,
+  .work-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-card,
+  .work-card,
+  .project-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 25px 22px;
+  }
+
+  .about-visual {
+    min-height: 300px;
+  }
+
+  .about-shape {
+    max-width: 100%;
+  }
+
+  .about-stamp {
+    transform: scale(.85);
+    transform-origin: center;
+  }
+
+  .contact-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .contact-section {
+    background: #101010;
+  }
+
+  .contact-section h2,
+  .contact-section h3 {
+    color: #fff;
+  }
+
+  .contact-section span,
+  .contact-section .accent {
+    color: #ff6b00;
+  }
+
+  .contact-section input,
+  .contact-section textarea,
+  .contact-section select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .btn,
+  button {
+    max-width: 100%;
+  }
+
+  .nav {
+    max-width: 100%;
+  }
+
+  .footer {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .section {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  h1,
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .service-card,
+  .work-card,
+  .project-card {
+    padding: 21px 18px;
+  }
+}
