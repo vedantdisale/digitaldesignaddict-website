@@ -1999,3 +1999,25 @@ body::after {
     animation: none !important;
   }
 }
+
+/* DESKTOP HERO SPACING FIX */
+@media (min-width: 761px) {
+  .hero {
+    min-height: 760px;
+    padding-bottom: 145px;
+  }
+
+  .hero-copy {
+    transform: translateY(-18px);
+  }
+
+  .hero-proof {
+    margin-top: 38px;
+  }
+
+  .hero-bottom {
+    bottom: 24px;
+    padding-top: 16px;
+    z-index: 3;
+  }
+}
