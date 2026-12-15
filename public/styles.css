@@ -2022,3 +2022,96 @@ img {
 .whatsapp-float:hover .wa-symbol {
   color: #ff5428 !important;
 }
+
+/* DDA ABOUT SECTION — PREMIUM REFINEMENT */
+
+@media (max-width: 768px) {
+
+  .about-section {
+    background: #0a0a09 !important;
+    padding: 75px 0 !important;
+    overflow: hidden;
+  }
+
+  .about-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 55px !important;
+  }
+
+  .about-visual {
+    width: 100% !important;
+    min-height: 330px;
+    position: relative !important;
+    background: #11110f;
+    border: 1px solid #292620;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .about-shape {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 76%;
+    min-height: 220px;
+    background: #191815 !important;
+    border: 1px solid #393126;
+  }
+
+  .about-shape span {
+    color: #ffffff;
+  }
+
+  .about-shape b {
+    color: #ff642f !important;
+  }
+
+  .about-shape small {
+    color: #ff642f !important;
+  }
+
+  .about-vertical {
+    color: #999 !important;
+    font-size: 9px !important;
+  }
+
+  .about-stamp {
+    background: #ff642f !important;
+    color: #fff !important;
+    padding: 12px 15px;
+    font-size: 16px !important;
+  }
+
+  .about-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .about-copy h2 {
+    font-size: clamp(43px, 12vw, 62px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -2px !important;
+    margin: 24px 0 !important;
+  }
+
+  .about-copy p {
+    font-size: 15px !important;
+    line-height: 1.85 !important;
+    color: #b6b4ad !important;
+    margin-bottom: 20px !important;
+  }
+
+  .about-copy .gradient-text {
+    color: #ff642f !important;
+    background: none !important;
+    -webkit-text-fill-color: #ff642f !important;
+  }
+
+  .about-copy .button {
+    margin-top: 15px;
+    display: inline-flex;
+    max-width: 100%;
+  }
+}
