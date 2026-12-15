@@ -1880,3 +1880,74 @@ img {
     min-height: 280px;
   }
 }
+
+/* MOBILE HERO OVERLAP FIX */
+
+@media (max-width: 768px) {
+
+  .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 100px 22px 35px !important;
+    gap: 0 !important;
+  }
+
+  .hero-index,
+  .hero-copy,
+  .hero-art,
+  .hero-footer {
+    position: relative !important;
+    inset: auto !important;
+    float: none !important;
+    transform: none;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .hero-index {
+    order: 1;
+    margin-bottom: 48px !important;
+  }
+
+  .hero-copy {
+    order: 2;
+    z-index: 2;
+  }
+
+  .hero-copy h1 {
+    margin-bottom: 28px !important;
+  }
+
+  .hero-bottom-copy {
+    position: relative !important;
+    margin-top: 25px !important;
+  }
+
+  .hero-actions {
+    position: relative !important;
+    margin-top: 12px;
+  }
+
+  .hero-art {
+    order: 3;
+    height: 320px !important;
+    min-height: 320px !important;
+    margin: 50px 0 0 !important;
+    overflow: hidden !important;
+    z-index: 1;
+  }
+
+  .hero-footer {
+    order: 4;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px !important;
+    margin-top: 35px !important;
+    padding-top: 22px !important;
+    z-index: 2;
+  }
+}
